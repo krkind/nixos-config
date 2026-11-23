@@ -174,6 +174,22 @@ in
       # Patch history to a shared directory
       HISTFILE=~/.history/.zsh_history
 
+      # Keep mistyped commands out of the history file: skip a line whose
+      # command word (after any VAR=x prefixes) is not a known command, or a
+      # directory (autocd). Return 2 keeps it in this session so it can be
+      # fixed with up-arrow.
+      zshaddhistory() {
+        setopt localoptions extendedglob
+        local -a words=(''${(z)1})
+        local w
+        for w in $words; do
+          [[ $w == [A-Za-z_][A-Za-z0-9_]#=* ]] || break
+        done
+        [[ $w =~ '^[[:alnum:]._/~+-]+$' ]] || return 0
+        w=''${w/#\~/$HOME}
+        whence -- "$w" >/dev/null || [[ -d $w ]] || return 2
+      }
+
       function sco() {
         git checkout -f $1
         make submodulesclean
