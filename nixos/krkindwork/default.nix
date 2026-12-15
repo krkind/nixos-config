@@ -41,7 +41,6 @@
   boot.initrd.availableKernelModules = [ "xhci_pci" "thunderbolt" "vmd" "nvme" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" "rndis_host" "cdc_ether" ];
-  boot.kernelParams = [ "i915.force_probe=7d55" ];  # Needed for proper installation of Intel Arc firmware
   boot.extraModulePackages = [ ];
 
   # iPhone: usbmuxd handles pairing and USB tethering via the ipheth driver,
@@ -146,7 +145,6 @@
     (pkgs.python3.withPackages (ps: with ps; [ pyserial python-lsp-server ]))
   ];
 
-  nixpkgs.config.allowUnsupportedSystem = true;
   nixpkgs.config.permittedInsecurePackages = [
     # Bundled Qt4 that the (non-headless) segger-jlink GUI tools link against.
     # Version-pinned upstream; bump alongside the segger-jlink version.
