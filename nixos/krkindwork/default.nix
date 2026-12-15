@@ -124,7 +124,6 @@
     unstable.kicad
     # kicad
     # prusa-slicer
-    wireshark
     # reaper
     teams-for-linux
     # yabridge
@@ -149,18 +148,14 @@
 
   nixpkgs.config.allowUnsupportedSystem = true;
   nixpkgs.config.permittedInsecurePackages = [
-    "docker-28.5.2"
     # Bundled Qt4 that the (non-headless) segger-jlink GUI tools link against.
     # Version-pinned upstream; bump alongside the segger-jlink version.
-    "segger-jlink-qt4-874"
+    "segger-jlink-qt4-970"
   ];
 
-  security.wrappers.dumpcap = {
-    source = "${pkgs.wireshark}/bin/dumpcap";
-    owner = "root";
-    group = "wireshark";
-    capabilities = "cap_net_raw,cap_net_admin+eip";
+  # Creates the wireshark group and a dumpcap wrapper only its members can run.
+  programs.wireshark = {
+    enable = true;
+    package = pkgs.wireshark;
   };
-
-  users.groups.wireshark = { };
 }

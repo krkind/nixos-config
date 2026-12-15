@@ -4,6 +4,8 @@
     alsa-utils
     pulseaudio
     pulsemixer
+    # pw-jack: run JACK clients against PipeWire on demand
+    pipewire.jack
     qpwgraph
   ] ++ lib.optionals (desktop != null) [
     pavucontrol
@@ -14,7 +16,6 @@
     pipewire = {
       enable = true;
       alsa.enable = true;
-      jack.enable = true;
       pulse.enable = true;
       wireplumber.enable = true;
     };

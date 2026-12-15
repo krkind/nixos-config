@@ -93,6 +93,7 @@ with lib.hm.gvariant;
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     package = pkgs.adwaita-icon-theme; # Or your preferred theme
     name = "Adwaita";  # Or your preferred theme
