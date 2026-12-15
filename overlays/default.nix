@@ -9,6 +9,23 @@
   # https://nixos.wiki/wiki/Overlays
 
   modifications = final: prev: {
+    # fetchurl's builder always resumes (`--continue-at -`, `-C -`), and
+    # curl refuses to combine resume with the POST SEGGER needs for
+    # license acceptance ("HTTP upload cannot be resumed"). The resume
+    # flags come after curlOpts, so strip them from the builder instead.
+    # Overriding fetchurl also covers the bundled qt4, which reuses src.
+    segger-jlink = prev.segger-jlink.override {
+      fetchurl = args: (prev.fetchurl args).overrideAttrs (old: {
+        builder = final.runCommandLocal "fetchurl-builder-no-resume.sh" { } ''
+          sed -e '/--continue-at -/d' -e 's/ -C - / /' ${old.builder} > $out
+          if grep -q -e '--continue-at' -e ' -C ' $out; then
+            echo "resume flags still present in fetchurl builder" >&2
+            exit 1
+          fi
+        '';
+      });
+    };
+
     segger-ozone = prev.segger-ozone.overrideAttrs (old: {
       nativeBuildInputs = (old.nativeBuildInputs or []) ++ [ final.makeWrapper ];
       postFixup = (old.postFixup or "") + ''
