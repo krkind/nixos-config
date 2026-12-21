@@ -55,6 +55,19 @@
   services.usbmuxd.enable = true;
   programs.gphoto2.enable = true;
 
+  # The IPU6 webcam (ov02c10) only produces an image through libcamera, which
+  # PipeWire already exposes as "Built-in Front Camera". The 32 raw ISYS
+  # capture nodes the ipu6 driver registers are unusable on their own, so keep
+  # WirePlumber from listing them as cameras.
+  services.pipewire.wireplumber.extraConfig."50-hide-ipu6-raw" = {
+    "monitor.v4l2.rules" = [
+      {
+        matches = [ { "api.v4l2.cap.driver" = "isys"; } ];
+        actions.update-props."device.disabled" = true;
+      }
+    ];
+  };
+
   services.envfs.enable = true;
   services.printing.enable = true;
 
@@ -124,7 +137,17 @@
     # kicad
     # prusa-slicer
     # reaper
-    teams-for-linux
+    # Chromium opens /dev/video* directly and lists every raw IPU6 node; with
+    # this feature it asks the camera portal (PipeWire/libcamera) instead.
+    (symlinkJoin {
+      name = "teams-for-linux-pipewire-camera";
+      paths = [ teams-for-linux ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/teams-for-linux \
+          --add-flags "--enable-features=WebRtcPipeWireCamera"
+      '';
+    })
     # yabridge
     # yabridgectl
     # wineWowPackages.unstable
