@@ -58,11 +58,12 @@
   # The IPU6 webcam (ov02c10) only produces an image through libcamera, which
   # PipeWire already exposes as "Built-in Front Camera". The 32 raw ISYS
   # capture nodes the ipu6 driver registers are unusable on their own, so keep
-  # WirePlumber from listing them as cameras.
+  # WirePlumber from listing them as cameras. The rule runs before the device
+  # is opened, so it can only match udev-derived properties, not api.v4l2.cap.*.
   services.pipewire.wireplumber.extraConfig."50-hide-ipu6-raw" = {
     "monitor.v4l2.rules" = [
       {
-        matches = [ { "api.v4l2.cap.driver" = "isys"; } ];
+        matches = [ { "device.product.name" = "ipu6"; } ];
         actions.update-props."device.disabled" = true;
       }
     ];
