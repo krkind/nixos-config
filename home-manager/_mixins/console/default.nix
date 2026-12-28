@@ -37,7 +37,6 @@
       nix-index
       comma
       # notepadqq
-      obsidian
     ];
 
     sessionVariables = {
