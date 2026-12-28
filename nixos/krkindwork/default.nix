@@ -142,7 +142,7 @@
     # this feature it asks the camera portal (PipeWire/libcamera) instead.
     (symlinkJoin {
       name = "teams-for-linux-pipewire-camera";
-      paths = [ teams-for-linux ];
+      paths = [ unstable.teams-for-linux ];
       nativeBuildInputs = [ makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/teams-for-linux \
