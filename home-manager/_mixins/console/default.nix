@@ -33,7 +33,6 @@
       dig
       matrix-sh
       wl-clipboard
-      nix
       nix-index
       comma
       # notepadqq
