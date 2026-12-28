@@ -113,8 +113,8 @@
 
   assertions = [
     {
-      assertion = pkgs.unstable.kicad.version == "10.0.8";
-      message = "Expected pkgs.unstable.kicad.version to be 10.0.8, got ${pkgs.unstable.kicad.version}; update nixpkgs-unstable pin or adjust this assertion.";
+      assertion = pkgs.unstable.kicad.version == "10.0.9";
+      message = "Expected pkgs.unstable.kicad.version to be 10.0.9, got ${pkgs.unstable.kicad.version}; update nixpkgs-unstable pin or adjust this assertion.";
     }
   ];
 
