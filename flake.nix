@@ -31,14 +31,6 @@
 
     darkmode_flag.url = "github:boolean-option/true";
 
-    herdr.url = "github:herdrdev/herdr/v0.9.3";
-    herdr.inputs.nixpkgs.follows = "nixpkgs";
-    # herdr's own pin of rust-overlay uses the deprecated stdenv.isLinux/isDarwin.
-    herdr.inputs.rust-overlay.follows = "rust-overlay";
-
-    rust-overlay.url = "github:oxalica/rust-overlay";
-    rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
-
   };
   outputs =
     { self

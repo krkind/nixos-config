@@ -1,5 +1,5 @@
 # Krkinds Work Computer
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   imports = [
@@ -161,7 +161,7 @@
     # samba
     meld
     unstable.claude-code
-    inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
+    herdr
     zellij
     git-lfs
     signal-desktop
